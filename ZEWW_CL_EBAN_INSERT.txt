@@ -1,0 +1,72 @@
+CLASS zeww_cl_eban_insert DEFINITION
+  PUBLIC
+  FINAL
+  CREATE PUBLIC .
+
+  PUBLIC SECTION.
+    INTERFACES if_oo_adt_classrun.
+  PROTECTED SECTION.
+  PRIVATE SECTION.
+ENDCLASS.
+
+
+
+CLASS zeww_cl_eban_insert IMPLEMENTATION.
+    METHOD if_oo_adt_classrun~main.
+        DATA: it_pop TYPE STANDARD TABLE OF zeww_eban.
+              it_pop = VALUE #(
+                (
+                    banfn = '1111111111'
+*                   banfn is char(10)
+                    bnfpo = '11111'
+*                   bnfpo is numc(5)
+                    bsart = 'AAAZ'
+*                   bsart is char(4)
+                    matnr = 'Material A'
+*                   matnr is char(40)
+                    werks = 'AAAW'
+*                   werks is char(4)
+                    lgort = 'AAAL'
+*                   lgort is char(4)
+                )
+                
+                (
+                    banfn = '2222222222'
+                    bnfpo = '22222'
+                    bsart = 'BBBZ'
+                    matnr = 'Material B'
+                    werks = 'BBBW'
+                    lgort = 'BBBL'
+                )
+                
+                (
+                    banfn = '3333333333'
+                    bnfpo = '33333'
+                    bsart = 'CCCZ'
+                    matnr = 'Material C'
+                    werks = 'CCCW'
+                    lgort = 'CCCL'
+                )
+                
+                (
+                    banfn = '4444444444'
+                    bnfpo = '44444'
+                    bsart = 'DDDZ'
+                    matnr = 'Material D'
+                    werks = 'DDDW'
+                    lgort = 'DDDL'
+                )
+                
+                (
+                    banfn = '5555555555'
+                    bnfpo = '55555'
+                    bsart = 'EEEZ'
+                    matnr = 'Material E'
+                    werks = 'EEEW'
+                    lgort = 'EEEL'
+                )                
+                
+                ).
+        INSERT zeww_eban FROM TABLE @it_pop.
+    ENDMETHOD.
+ENDCLASS.
