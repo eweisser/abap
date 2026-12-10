@@ -34,6 +34,7 @@ define root view entity ZEWW_BOL_I_ITEM
 	cast (_C.posid as abap.char( 24 )) as WBSElement,
 	pstyv as DeliveryItemCategory,
 	matnr as MaterialNumber,
+	
 
 	_A,
 	_B,
