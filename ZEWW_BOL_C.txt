@@ -1,0 +1,68 @@
+@AbapCatalog.viewEnhancementCategory: [#NONE]
+@Metadata.allowExtensions: true
+@AccessControl.authorizationCheck: #NOT_REQUIRED
+@EndUserText.label: 'BOL project consumption view'
+@Metadata.ignorePropagatedAnnotations: true
+@ObjectModel.usageType:{
+	serviceQuality: #X,
+	sizeCategory: #S,
+	dataClass: #MIXED
+}
+
+//----------*
+// Change History
+//----------*
+// Name
+//----------*
+// Eric Weisser
+//----------*
+
+define root view entity ZEWW_BOL_C
+	as select from ZEWW_BOL_I_HEADER as A
+	association [0..*] to ZEWW_BOL_I_ITEM as _B on $projection.Delivery = _B.Delivery
+{
+	@EndUserText.label: 'Delivery'
+	key Delivery,
+	@EndUserText.label: 'Delivery Item'
+	key _B.DeliveryItem,
+	@EndUserText.label: 'Delivery Created Date'
+	@Consumption.filter.hidden: true
+	DeliveryCreatedDate,
+	@EndUserText.label: 'Shipped Date'
+	ShippedDate,
+	@EndUserText.label: 'Shipping Status'
+	ShippingStatus,
+	@EndUserText.label: 'Shipping Personnel ID'
+	@Consumption.filter.hidden: true
+	ShippingPersonnelID,
+	@EndUserText.label: 'Shipping Personnel Name'
+	@Consumption.filter.hidden: true
+	ShippingPersonnelName,
+	@EndUserText.label: 'Plant'
+	_B.Plant,
+	@EndUserText.label: 'Plant Name'
+	@Consumption.filter.hidden: true
+	_B.PlantName,
+	@EndUserText.label: 'Storage Location'
+	_B.StorageLocation,
+	@EndUserText.label: 'Storage Location Description'
+	@Consumption.filter.hidden: true
+	_B.DescOfStorageLocation,
+	@EndUserText.label: 'Sales Order'
+	_B.SalesOrder,
+	@EndUserText.label: 'Sales Order Item Number'
+	@Consumption.filter.hidden: true
+	_B.SalesOrderItemNumber,
+	@EndUserText.label: 'Ship-to Party'
+	@Consumption.filter.hidden: true
+	ShipToParty,
+	@EndUserText.label: 'WBS Element'
+	_B.WBSElement,
+	@EndUserText.label: 'Delivery Item Category'
+	_B.DeliveryItemCategory,
+	@EndUserText.label: 'Material Number'
+	_B.MaterialNumber,
+	
+	/* Associations */
+	_B
+}
